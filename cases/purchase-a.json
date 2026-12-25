@@ -1,0 +1,143 @@
+{
+  "schema": "video-claim/1",
+  "origin": "lab candidate A, redacted annotation replay",
+  "media_sha256": "e691004fb4ecc0ebf26cad8b6c62e9599137b9d8cac80a2c6ea26311af8a7f5a",
+  "duration_ms": 18000,
+  "claims": [
+    {
+      "id": "purchase",
+      "source": {
+        "locator": "https://openai.com/index/next-chapter-of-microsoft-openai-partnership/",
+        "fields": {
+          "value": 250000000000,
+          "currency": "USD",
+          "supplier": "Microsoft",
+          "service": "cloud",
+          "kind": "incremental_purchase"
+        }
+      },
+      "required": {
+        "speech": [
+          "value",
+          "currency",
+          "supplier",
+          "service",
+          "kind"
+        ],
+        "caption": [
+          "value",
+          "currency",
+          "supplier",
+          "service",
+          "kind"
+        ],
+        "screen": [
+          "value",
+          "currency",
+          "supplier",
+          "service",
+          "kind"
+        ]
+      },
+      "observations": {
+        "speech": {
+          "ms": [
+            8800,
+            10730
+          ],
+          "fields": {},
+          "method": "listen",
+          "reviewed": true,
+          "observer": "lab model listening note",
+          "media_sha256": "e691004fb4ecc0ebf26cad8b6c62e9599137b9d8cac80a2c6ea26311af8a7f5a"
+        },
+        "caption": {
+          "ms": [
+            8800,
+            10730
+          ],
+          "fields": {
+            "service": "cloud",
+            "kind": "incremental_purchase"
+          },
+          "method": "read_caption",
+          "reviewed": true,
+          "observer": "archived sidecar cues",
+          "media_sha256": "e691004fb4ecc0ebf26cad8b6c62e9599137b9d8cac80a2c6ea26311af8a7f5a"
+        },
+        "screen": {
+          "ms": [
+            9700,
+            10000
+          ],
+          "fields": {
+            "value": 250000000000,
+            "currency": "USD",
+            "supplier": "Microsoft",
+            "service": "cloud",
+            "kind": "incremental_purchase"
+          },
+          "method": "view_frame",
+          "reviewed": true,
+          "observer": "rendered contact sheet and lab screen notes",
+          "media_sha256": "e691004fb4ecc0ebf26cad8b6c62e9599137b9d8cac80a2c6ea26311af8a7f5a"
+        }
+      }
+    },
+    {
+      "id": "signing_day",
+      "source": {
+        "locator": "https://openai.com/index/next-chapter-of-microsoft-openai-partnership/",
+        "fields": {
+          "payment": "undisclosed"
+        }
+      },
+      "required": {
+        "speech": [
+          "payment"
+        ],
+        "caption": [
+          "payment"
+        ],
+        "screen": [
+          "payment"
+        ]
+      },
+      "observations": {
+        "speech": {
+          "ms": [
+            13910,
+            17920
+          ],
+          "fields": {},
+          "method": "listen",
+          "reviewed": true,
+          "observer": "ambiguous ending, listening note",
+          "media_sha256": "e691004fb4ecc0ebf26cad8b6c62e9599137b9d8cac80a2c6ea26311af8a7f5a"
+        },
+        "caption": {
+          "ms": [
+            13910,
+            17920
+          ],
+          "fields": {},
+          "method": "read_caption",
+          "reviewed": true,
+          "observer": "archived sidecar ending",
+          "media_sha256": "e691004fb4ecc0ebf26cad8b6c62e9599137b9d8cac80a2c6ea26311af8a7f5a"
+        },
+        "screen": {
+          "ms": [
+            17900,
+            18000
+          ],
+          "fields": {},
+          "method": "view_frame",
+          "reviewed": true,
+          "observer": "ambiguous end card",
+          "media_sha256": "e691004fb4ecc0ebf26cad8b6c62e9599137b9d8cac80a2c6ea26311af8a7f5a"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "video-claim/1",
+  "origin": "lab opening B, redacted annotation replay",
+  "media_sha256": "d0fa388fcefe8b487ff1144ad79b27673e26590aba994acdfe4bfa7a1577b20c",
+  "duration_ms": 23067,
+  "claims": [
+    {
+      "id": "agreement",
+      "source": {
+        "locator": "https://about.fb.com/news/2026/01/meta-6-billion-agreement-corning-support-us-manufacturing/",
+        "fields": {
+          "value": 6000000000,
+          "currency": "USD",
+          "kind": "agreement_cap",
+          "period": "multiyear"
+        }
+      },
+      "required": {
+        "speech": [
+          "value",
+          "currency",
+          "kind"
+        ],
+        "caption": [
+          "value",
+          "currency",
+          "kind"
+        ],
+        "screen": [
+          "value",
+          "currency",
+          "kind",
+          "period"
+        ]
+      },
+      "observations": {
+        "speech": {
+          "ms": [
+            9307,
+            11557
+          ],
+          "fields": {
+            "value": 6000000000,
+            "currency": null,
+            "kind": "agreement_cap"
+          },
+          "method": "listen",
+          "reviewed": false,
+          "observer": "inherited listening note",
+          "media_sha256": "d0fa388fcefe8b487ff1144ad79b27673e26590aba994acdfe4bfa7a1577b20c"
+        },
+        "caption": {
+          "ms": [
+            9307,
+            11557
+          ],
+          "fields": {
+            "value": 6000000000,
+            "currency": "USD",
+            "kind": "agreement_cap"
+          },
+          "method": "parse_caption",
+          "reviewed": true,
+          "observer": "frozen caption cue 6",
+          "media_sha256": "d0fa388fcefe8b487ff1144ad79b27673e26590aba994acdfe4bfa7a1577b20c"
+        },
+        "screen": {
+          "ms": [
+            10300,
+            10333
+          ],
+          "fields": {},
+          "method": "view_frame",
+          "reviewed": false,
+          "observer": "frame pending review",
+          "media_sha256": "d0fa388fcefe8b487ff1144ad79b27673e26590aba994acdfe4bfa7a1577b20c"
+        }
+      }
+    }
+  ]
+}

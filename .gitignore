@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+out/
+runs/
+inbox/
+*.mp4
+*.wav
+*.log
+*.jsonl
+*.dat
+.env*

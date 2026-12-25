@@ -1,0 +1,144 @@
+{
+  "schema": "video-claim/1",
+  "origin": "lab revision B, incomplete review",
+  "media_sha256": "51b142380446c7fc9121e4698e497a1f36a63caf98f51e8d363eee136b7782f5",
+  "duration_ms": 18000,
+  "claims": [
+    {
+      "id": "purchase",
+      "source": {
+        "locator": "https://openai.com/index/next-chapter-of-microsoft-openai-partnership/",
+        "fields": {
+          "value": 250000000000,
+          "currency": "USD",
+          "supplier": "Microsoft",
+          "service": "cloud",
+          "kind": "incremental_purchase"
+        }
+      },
+      "required": {
+        "speech": [
+          "value",
+          "currency",
+          "supplier",
+          "service",
+          "kind"
+        ],
+        "caption": [
+          "value",
+          "currency",
+          "supplier",
+          "service",
+          "kind"
+        ],
+        "screen": [
+          "value",
+          "currency",
+          "supplier",
+          "service",
+          "kind"
+        ]
+      },
+      "observations": {
+        "speech": {
+          "ms": [
+            8740,
+            12720
+          ],
+          "fields": {
+            "value": 250000000000,
+            "currency": "USD",
+            "supplier": "Microsoft",
+            "service": null,
+            "kind": "incremental_purchase"
+          },
+          "method": "asr",
+          "reviewed": false,
+          "observer": "offline ASR, ambiguous noun",
+          "media_sha256": "51b142380446c7fc9121e4698e497a1f36a63caf98f51e8d363eee136b7782f5"
+        },
+        "caption": {
+          "ms": [
+            8740,
+            12720
+          ],
+          "fields": {
+            "value": 250000000000,
+            "currency": "USD",
+            "supplier": "Microsoft",
+            "service": "cloud",
+            "kind": "incremental_purchase"
+          },
+          "method": "read_caption",
+          "reviewed": true,
+          "observer": "archived sidecar cues",
+          "media_sha256": "51b142380446c7fc9121e4698e497a1f36a63caf98f51e8d363eee136b7782f5"
+        },
+        "screen": {
+          "ms": null,
+          "fields": {},
+          "method": "view_frame",
+          "reviewed": false,
+          "observer": "pending",
+          "media_sha256": "51b142380446c7fc9121e4698e497a1f36a63caf98f51e8d363eee136b7782f5"
+        }
+      }
+    },
+    {
+      "id": "signing_day",
+      "source": {
+        "locator": "https://openai.com/index/next-chapter-of-microsoft-openai-partnership/",
+        "fields": {
+          "payment": "undisclosed"
+        }
+      },
+      "required": {
+        "speech": [
+          "payment"
+        ],
+        "caption": [
+          "payment"
+        ],
+        "screen": [
+          "payment"
+        ]
+      },
+      "observations": {
+        "speech": {
+          "ms": [
+            12940,
+            17880
+          ],
+          "fields": {
+            "payment": "undisclosed"
+          },
+          "method": "asr",
+          "reviewed": false,
+          "observer": "offline ASR",
+          "media_sha256": "51b142380446c7fc9121e4698e497a1f36a63caf98f51e8d363eee136b7782f5"
+        },
+        "caption": {
+          "ms": [
+            12940,
+            17880
+          ],
+          "fields": {
+            "payment": "undisclosed"
+          },
+          "method": "read_caption",
+          "reviewed": true,
+          "observer": "archived sidecar ending",
+          "media_sha256": "51b142380446c7fc9121e4698e497a1f36a63caf98f51e8d363eee136b7782f5"
+        },
+        "screen": {
+          "ms": null,
+          "fields": {},
+          "method": "view_frame",
+          "reviewed": false,
+          "observer": "pending",
+          "media_sha256": "51b142380446c7fc9121e4698e497a1f36a63caf98f51e8d363eee136b7782f5"
+        }
+      }
+    }
+  ]
+}

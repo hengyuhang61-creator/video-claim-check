@@ -1,0 +1,88 @@
+{
+  "schema": "video-claim/1",
+  "origin": "public silent demo under a strict narrated-video policy",
+  "media_sha256": "f21229f286ba9c8bd165161471cdf2b5ccf7a2aafbc21959f8fbc2ed8941901f",
+  "duration_ms": 12000,
+  "claims": [
+    {
+      "id": "a",
+      "source": {
+        "locator": "preview/proof.json#/inputs/a.jpg",
+        "fields": {
+          "file": "a.jpg",
+          "format": "PNG"
+        }
+      },
+      "required": {
+        "speech": [
+          "file",
+          "format"
+        ],
+        "caption": [
+          "file",
+          "format"
+        ],
+        "screen": [
+          "file",
+          "format"
+        ]
+      },
+      "observations": {
+        "screen": {
+          "ms": [
+            3900,
+            4300
+          ],
+          "fields": {
+            "file": "a.jpg",
+            "format": "PNG"
+          },
+          "method": "view_frame",
+          "observer": "contact sheet review, approximate seek interval",
+          "reviewed": true,
+          "media_sha256": "f21229f286ba9c8bd165161471cdf2b5ccf7a2aafbc21959f8fbc2ed8941901f"
+        }
+      }
+    },
+    {
+      "id": "b",
+      "source": {
+        "locator": "preview/proof.json#/inputs/b.jpg",
+        "fields": {
+          "file": "b.jpg",
+          "format": "JPEG"
+        }
+      },
+      "required": {
+        "speech": [
+          "file",
+          "format"
+        ],
+        "caption": [
+          "file",
+          "format"
+        ],
+        "screen": [
+          "file",
+          "format"
+        ]
+      },
+      "observations": {
+        "screen": {
+          "ms": [
+            9900,
+            10300
+          ],
+          "fields": {
+            "file": "b.jpg",
+            "format": "JPEG"
+          },
+          "method": "view_frame",
+          "observer": "contact sheet review, approximate seek interval",
+          "reviewed": true,
+          "media_sha256": "f21229f286ba9c8bd165161471cdf2b5ccf7a2aafbc21959f8fbc2ed8941901f"
+        }
+      }
+    }
+  ]
+}
