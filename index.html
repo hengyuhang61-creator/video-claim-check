@@ -1,0 +1,1719 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Video Claim Check is an open-source local Python experiment kit for comparing supplied video observations with structured source claims.">
+  <meta name="referrer" content="no-referrer">
+  <title>Video Claim Check — Evidence before conclusions</title>
+
+  <style>
+    :root {
+      --paper: #f5f4ee;
+      --surface: #fffefa;
+      --ink: #202723;
+      --muted: #555e57;
+      --line: #c8cdc4;
+      --accent: #205c46;
+      --accent-soft: #e4ece5;
+      --warning: #79471c;
+      --warning-soft: #f3e8d7;
+      --dark: #17231e;
+      --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid #b75a16;
+      outline-offset: 5px;
+    }
+
+    button, select, input {
+      font: inherit;
+    }
+
+    button, select {
+      min-height: 46px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    h1, h2, h3, p, figure, dl, dd {
+      margin: 0;
+    }
+
+    h1, h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 1.06;
+    }
+
+    h3 {
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    p + p {
+      margin-top: 1em;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      overflow-wrap: anywhere;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 80px));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      padding: 12px 20px;
+      z-index: 10;
+      background: var(--dark);
+      color: white;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .masthead {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .masthead-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 26px;
+    }
+
+    nav a {
+      font-size: 0.82rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: clamp(32px, 6vw, 96px);
+      align-items: end;
+    }
+
+    .edition {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .version {
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(3.5rem, 7.2vw, 7rem);
+      max-width: 10ch;
+    }
+
+    .hero-subtitle {
+      margin-top: 28px;
+      max-width: 55ch;
+      font-size: clamp(1rem, 1.6vw, 1.18rem);
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 24px;
+      margin-top: 30px;
+    }
+
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 13px 18px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .primary-link:hover {
+      background: #174634;
+    }
+
+    .secondary-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .scope-note {
+      border-top: 3px solid var(--ink);
+      padding-top: 18px;
+    }
+
+    .scope-note h2 {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 12px 0 20px;
+    }
+
+    .scope-note dl > div {
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .scope-note dt {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .scope-note dd {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 3px;
+    }
+
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      align-items: start;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading .eyebrow {
+      padding-top: 9px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2.15rem, 4vw, 3.7rem);
+      max-width: 22ch;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 70ch;
+      margin-top: 16px;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.75fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .video-shell {
+      background: var(--dark);
+      border: 1px solid var(--dark);
+    }
+
+    .video-header {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #d5e1d8;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0c110e;
+      object-fit: contain;
+    }
+
+    figcaption {
+      padding-top: 15px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .evidence-record {
+      border-top: 3px solid var(--ink);
+    }
+
+    .record-header {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .record-header h3 {
+      margin-top: 6px;
+    }
+
+    .record-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+
+    .record-row dt {
+      color: var(--muted);
+    }
+
+    .record-row dd {
+      font-weight: 600;
+    }
+
+    .record-outcome {
+      margin-top: 20px;
+      padding: 18px;
+      border-left: 3px solid var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .record-outcome strong {
+      display: block;
+      color: var(--warning);
+      font-family: var(--mono);
+      font-size: 0.94rem;
+      letter-spacing: 0.04em;
+    }
+
+    .record-outcome p {
+      margin-top: 8px;
+      font-size: 0.86rem;
+    }
+
+    .claim-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .claim-panel {
+      padding: clamp(22px, 4vw, 42px);
+      min-width: 0;
+    }
+
+    .claim-panel + .claim-panel {
+      border-left: 1px solid var(--line);
+    }
+
+    .claim-text {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: -0.045em;
+      line-height: 1.2;
+      margin: 18px 0 22px;
+    }
+
+    .claim-text mark {
+      background: transparent;
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+
+    .claim-panel.changed .claim-text mark {
+      color: var(--warning);
+    }
+
+    .claim-panel p:last-child {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .claim-note {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0 0;
+    }
+
+    .claim-note p:last-child {
+      max-width: 75ch;
+    }
+
+    .instrument {
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .instrument-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .instrument-header .eyebrow {
+      color: var(--accent);
+    }
+
+    .instrument-header span:last-child {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .instrument-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .instrument-controls,
+    .instrument-result {
+      padding: clamp(22px, 3.5vw, 36px);
+      min-width: 0;
+    }
+
+    .instrument-result {
+      background: #eef0e9;
+      border-left: 1px solid var(--line);
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+
+    .field-help {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    select {
+      display: block;
+      width: 100%;
+      border: 1px solid #8a958b;
+      border-radius: 0;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 26px 0 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    legend {
+      padding: 0;
+      font-size: 0.88rem;
+      font-weight: 650;
+      margin-bottom: 12px;
+    }
+
+    .channel-field {
+      margin-bottom: 16px;
+    }
+
+    .channel-field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 20px;
+      font-size: 0.86rem;
+    }
+
+    input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      margin: 3px 0 0;
+      accent-color: var(--accent);
+    }
+
+    .reset-button {
+      padding: 8px 16px;
+      margin-top: 24px;
+      border: 1px solid #89948b;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+
+    .reset-button:hover {
+      background: var(--accent-soft);
+    }
+
+    .result-claim {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+      margin: 8px 0 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 0.8rem;
+      margin: 18px 0 24px;
+    }
+
+    .result-table caption {
+      text-align: left;
+      font-weight: 650;
+      padding-bottom: 10px;
+    }
+
+    .result-table th,
+    .result-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 8px 12px 0;
+      border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+
+    .result-table thead th {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .result-table tbody th {
+      font-weight: 600;
+      width: 28%;
+    }
+
+    .result-status {
+      border-top: 2px solid var(--warning);
+      padding-top: 16px;
+    }
+
+    .result-status strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      color: var(--warning);
+      overflow-wrap: anywhere;
+    }
+
+    .result-status p {
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .instrument-disclaimer {
+      border-top: 1px solid var(--line);
+      padding: 16px 22px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .workflow li {
+      padding: 24px 22px;
+    }
+
+    .workflow li + li {
+      border-left: 1px solid var(--line);
+    }
+
+    .step-number {
+      display: block;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      margin-bottom: 24px;
+    }
+
+    .workflow p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .invalidation {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px;
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      background: var(--accent-soft);
+    }
+
+    .invalidation p:last-child {
+      font-size: 0.91rem;
+    }
+
+    .limits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .limit-column {
+      border-top: 3px solid var(--ink);
+      padding-top: 18px;
+    }
+
+    .limit-column ul {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+    }
+
+    .limit-column li {
+      border-top: 1px solid var(--line);
+      padding: 13px 0;
+      font-size: 0.9rem;
+    }
+
+    .redaction-note {
+      margin-top: 30px;
+      border-left: 3px solid var(--warning);
+      padding: 4px 0 4px 20px;
+      max-width: 85ch;
+    }
+
+    .redaction-note p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .resource-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .resource-link {
+      display: grid;
+      grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr) 24px;
+      gap: 24px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+    }
+
+    .resource-link strong {
+      font-size: 1rem;
+    }
+
+    .resource-link span:nth-child(2) {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .resource-link:hover strong {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #e6ebe5;
+      padding: 42px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    footer a {
+      color: #d0e8d7;
+    }
+
+    footer .eyebrow {
+      color: #b3c4b8;
+    }
+
+    footer p {
+      font-size: 0.83rem;
+      max-width: 65ch;
+    }
+
+    footer .footer-name {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      letter-spacing: -0.035em;
+      margin: 10px 0;
+    }
+
+    .privacy-copy {
+      margin-top: 10px;
+      color: #c7d3c9;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid #526158;
+      margin-top: 32px;
+      padding-top: 20px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: #b3c4b8;
+    }
+
+    @media (max-width: 900px) {
+      .wrap {
+        width: calc(100% - 48px);
+      }
+
+      .hero-grid,
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 52px 0 42px;
+      }
+
+      .scope-note dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 24px;
+      }
+
+      .section-heading,
+      .claim-note {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .section-heading .eyebrow {
+        padding-top: 0;
+      }
+
+      .workflow {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .workflow li:nth-child(3) {
+        border-left: 0;
+      }
+
+      .workflow li:nth-child(n+3) {
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        width: calc(100% - 36px);
+      }
+
+      .masthead-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px 0;
+        gap: 16px;
+      }
+
+      nav {
+        gap: 8px 20px;
+      }
+
+      nav a {
+        padding: 5px 0;
+      }
+
+      .hero {
+        padding: 42px 0 36px;
+      }
+
+      h1 {
+        font-size: clamp(3.1rem, 13vw, 4.7rem);
+      }
+
+      .section {
+        padding: 42px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 26px;
+      }
+
+      .scope-note dl,
+      .claim-pair,
+      .instrument-grid,
+      .limits-grid,
+      .footer-grid,
+      .invalidation {
+        grid-template-columns: 1fr;
+      }
+
+      .claim-panel + .claim-panel,
+      .instrument-result {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .workflow li {
+        padding: 20px 14px;
+      }
+
+      .step-number {
+        margin-bottom: 16px;
+      }
+
+      .invalidation {
+        gap: 10px;
+        padding: 18px;
+      }
+
+      .resource-link {
+        grid-template-columns: minmax(0, 1fr) 20px;
+        gap: 6px 12px;
+      }
+
+      .resource-link span:nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .resource-link span:last-child {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+
+      .wrap {
+        width: 100%;
+      }
+
+      nav, .actions, .reset-button, video, .skip-link {
+        display: none;
+      }
+
+      .section, .hero {
+        padding: 24px 0;
+      }
+
+      footer {
+        background: white;
+        color: black;
+      }
+
+      footer a, footer .eyebrow,
+      .privacy-copy, .footer-bottom {
+        color: black;
+      }
+
+      .claim-pair, .evidence-record, .workflow {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top" aria-label="Video Claim Check home">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" fill="none" stroke="currentColor"/>
+          <path d="M7 8H13 M7 8V14 M29 8H23 M29 8V14 M7 28H13 M7 28V22 M29 28H23 M29 28V22"
+                fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 18H26 M18 10V26"
+                fill="none" stroke="#205c46" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="4" fill="#f5f4ee" stroke="#205c46" stroke-width="1.5"/>
+        </svg>
+        Video Claim Check
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#preview">Preview</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#method">Method</a>
+        <a href="#limitations">Limitations</a>
+        <a href="https://github.com/hengyuhang61-creator/video-claim-check">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="edition">
+            <span class="eyebrow">Open-source experiment kit</span>
+            <span class="version">v0.1.0</span>
+          </div>
+
+          <h1 id="hero-title">Same number.<br>Different claim.</h1>
+
+          <p class="hero-subtitle">
+            Video Claim Check is a local Python experiment kit for comparing
+            human-supplied, time-ranged observations of video narration,
+            captions and frames with structured source claims.
+            Observations are bound to a specific render.
+          </p>
+
+          <div class="actions">
+            <a class="primary-link"
+               href="https://github.com/hengyuhang61-creator/video-claim-check">
+              Explore the repository
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="secondary-link"
+               href="https://github.com/hengyuhang61-creator/video-claim-check/releases/tag/v0.1.0">
+              Release v0.1.0
+            </a>
+          </div>
+        </div>
+
+        <aside class="scope-note" aria-labelledby="scope-title">
+          <p class="eyebrow">Scope of the instrument</p>
+          <h2 id="scope-title">Compare representations, not reality.</h2>
+
+          <dl>
+            <div>
+              <dt>Input</dt>
+              <dd>Structured claims and supplied observations.</dd>
+            </div>
+            <div>
+              <dt>Evidence boundary</dt>
+              <dd>A particular video render and observation interval.</dd>
+            </div>
+            <div>
+              <dt>Execution</dt>
+              <dd>Local Python workflow, outside this website.</dd>
+            </div>
+            <div>
+              <dt>Not a fact-checker</dt>
+              <dd>Does not establish whether a source claim is true.</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="preview" aria-labelledby="preview-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Public artifact</p>
+          <div>
+            <h2 id="preview-title">A visual control, not a verified result.</h2>
+            <p>
+              The public preview is available for inspection.
+              Its evidentiary limitations are part of the record.
+            </p>
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <figure>
+            <div class="video-shell">
+              <div class="video-header">
+                <span>PUBLIC PREVIEW / comparison.mp4</span>
+                <span>00:12 · SILENT</span>
+              </div>
+
+              <video
+                controls
+                playsinline
+                preload="none"
+                aria-label="Silent twelve-second public visual control"
+                aria-describedby="preview-caption">
+                <source
+                  src="https://raw.githubusercontent.com/hengyuhang61-creator/video-claim-check/main/preview/comparison.mp4"
+                  type="video/mp4">
+                Your browser does not support embedded MP4 playback.
+                <a href="https://raw.githubusercontent.com/hengyuhang61-creator/video-claim-check/main/preview/comparison.mp4">
+                  Open the public preview directly.
+                </a>
+              </video>
+            </div>
+
+            <figcaption id="preview-caption">
+              <strong>Public visual control, 12 seconds.</strong>
+              This silent preview lacks narration and captions.
+              It is not a successful verified before-and-after comparison.
+              The documented outcome is INSUFFICIENT.
+              <a href="https://raw.githubusercontent.com/hengyuhang61-creator/video-claim-check/main/preview/comparison.mp4">
+                Open original MP4
+              </a>.
+            </figcaption>
+          </figure>
+
+          <aside class="evidence-record" aria-labelledby="record-title">
+            <div class="record-header">
+              <p class="eyebrow">Evidence record</p>
+              <h3 id="record-title">Public preview</h3>
+            </div>
+
+            <dl>
+              <div class="record-row">
+                <dt>Duration</dt>
+                <dd>12 seconds</dd>
+              </div>
+              <div class="record-row">
+                <dt>Narration</dt>
+                <dd>Missing</dd>
+              </div>
+              <div class="record-row">
+                <dt>Captions</dt>
+                <dd>Missing</dd>
+              </div>
+              <div class="record-row">
+                <dt>Visual material</dt>
+                <dd>Public control</dd>
+              </div>
+              <div class="record-row">
+                <dt>Private original</dt>
+                <dd>Redacted</dd>
+              </div>
+            </dl>
+
+            <div class="record-outcome">
+              <p class="eyebrow">Documented outcome</p>
+              <strong>INSUFFICIENT</strong>
+              <p>
+                The available public material does not establish
+                a successful claim comparison across all channels.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comparison" aria-labelledby="comparison-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Documented example</p>
+          <div>
+            <h2 id="comparison-title">Numerical agreement is not semantic agreement.</h2>
+            <p>
+              A financial amount can remain unchanged while the statement
+              about that amount changes materially.
+            </p>
+          </div>
+        </div>
+
+        <div class="claim-pair">
+          <article class="claim-panel">
+            <p class="eyebrow">Source claim</p>
+            <p class="claim-text">“<mark>up to</mark> $6B”</p>
+            <p>
+              An upper bound. The amount is qualified rather than
+              asserted as money already received.
+            </p>
+          </article>
+
+          <article class="claim-panel changed">
+            <p class="eyebrow">Changed claim</p>
+            <p class="claim-text">“$6B <mark>received</mark>”</p>
+            <p>
+              A receipt assertion. The same number now describes
+              a materially different transaction type.
+            </p>
+          </article>
+        </div>
+
+        <div class="claim-note">
+          <p class="eyebrow">Why it matters</p>
+          <p>
+            Matching the number alone would miss the change in meaning.
+            This example concerns fidelity to a source claim,
+            not independent verification of a financial transaction.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demonstration" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Interactive illustration</p>
+          <div>
+            <h2 id="demo-title">Inspect the comparison yourself.</h2>
+            <p>
+              Choose a built-in source claim and supply hypothetical
+              observations for each channel. This browser illustration
+              uses fixed example labels, not the project's Python engine.
+            </p>
+          </div>
+        </div>
+
+        <div class="instrument">
+          <div class="instrument-header">
+            <span class="eyebrow">Illustrative comparison instrument</span>
+            <span>Local browser state · No media analysis</span>
+          </div>
+
+          <div class="instrument-grid">
+            <div class="instrument-controls">
+              <label class="field-label" for="example">Source claim</label>
+
+              <select id="example" aria-describedby="example-help">
+                <option value="documented">
+                  Documented example — up to $6B
+                </option>
+                <option value="hypothetical">
+                  Hypothetical example — delivery expected in June
+                </option>
+              </select>
+
+              <p class="field-help" id="example-help">
+                The second example is invented for this illustration.
+                Neither example establishes source truth.
+              </p>
+
+              <fieldset aria-describedby="observation-help">
+                <legend>Human-supplied observations</legend>
+
+                <p class="field-help" id="observation-help">
+                  Assume one illustrative interval, 00:02–00:06.
+                  Select what a human observer reports for each channel.
+                  These selections do not describe the public preview.
+                </p>
+
+                <div class="channel-field">
+                  <label for="narration">Narration</label>
+                  <select id="narration">
+                    <option value="missing">Not observed / missing</option>
+                    <option value="source">“up to $6B”</option>
+                    <option value="changed">“$6B received”</option>
+                  </select>
+                </div>
+
+                <div class="channel-field">
+                  <label for="captions">Captions</label>
+                  <select id="captions">
+                    <option value="missing">Not observed / missing</option>
+                    <option value="source">“up to $6B”</option>
+                    <option value="changed">“$6B received”</option>
+                  </select>
+                </div>
+
+                <div class="channel-field">
+                  <label for="frames">Frames — human interpretation</label>
+                  <select id="frames">
+                    <option value="missing">Not observed / missing</option>
+                    <option value="source">“up to $6B”</option>
+                    <option value="changed">“$6B received”</option>
+                  </select>
+                </div>
+              </fieldset>
+
+              <label class="checkbox-row" for="reexported">
+                <input type="checkbox" id="reexported">
+                <span>
+                  Simulate a re-export after the observations were recorded.
+                </span>
+              </label>
+
+              <button type="button" class="reset-button" id="reset">
+                Reset illustration
+              </button>
+            </div>
+
+            <div class="instrument-result">
+              <p class="eyebrow">Selected source representation</p>
+              <p class="result-claim" id="source-display">“up to $6B”</p>
+
+              <p class="eyebrow">Alternative representation</p>
+              <p class="result-claim" id="changed-display">“$6B received”</p>
+
+              <table class="result-table">
+                <caption>Supplied observation record</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Channel</th>
+                    <th scope="col">Observation</th>
+                    <th scope="col">Relation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Narration</th>
+                    <td id="narration-text">Missing</td>
+                    <td id="narration-relation">Unknown</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Captions</th>
+                    <td id="captions-text">Missing</td>
+                    <td id="captions-relation">Unknown</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Frames</th>
+                    <td id="frames-text">Missing</td>
+                    <td id="frames-relation">Unknown</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="result-status"
+                   role="status"
+                   aria-live="polite"
+                   aria-atomic="true">
+                <p class="eyebrow">Illustrative interpretation</p>
+                <strong id="result-label">INCOMPLETE OBSERVATIONS</strong>
+                <p id="result-detail">
+                  All three observations are missing. No claim
+                  comparison can be established from these selections.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p class="instrument-disclaimer">
+            <strong>Demonstration boundary:</strong>
+            this interface compares predefined choices using simple JavaScript.
+            Its labels are illustrative, not official engine outputs.
+            It does not inspect video, bind a real render, calculate evidence
+            completeness, establish factual truth or produce a verified result.
+            The public preview's documented outcome remains INSUFFICIENT
+            regardless of these selections.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="field-help">
+            JavaScript is disabled. The documented comparison above remains
+            available, but the interactive illustration will not update.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Method</p>
+          <div>
+            <h2 id="method-title">An explicit chain of evidence.</h2>
+            <p>
+              The following is a conceptual description of the local
+              workflow, not a command-line specification.
+            </p>
+          </div>
+        </div>
+
+        <ol class="workflow">
+          <li>
+            <span class="step-number">STEP 01</span>
+            <h3>Structure the source</h3>
+            <p>
+              Represent the source claim, including the meaning and
+              qualifications that must be preserved.
+            </p>
+          </li>
+
+          <li>
+            <span class="step-number">STEP 02</span>
+            <h3>Supply observations</h3>
+            <p>
+              Provide time-ranged observations of narration,
+              captions and frames from human or supplied evidence.
+            </p>
+          </li>
+
+          <li>
+            <span class="step-number">STEP 03</span>
+            <h3>Bind the render</h3>
+            <p>
+              Associate the observations with the specific video
+              render to which they refer.
+            </p>
+          </li>
+
+          <li>
+            <span class="step-number">STEP 04</span>
+            <h3>Compare claims</h3>
+            <p>
+              Use the local experiment kit to compare the supplied
+              representations with the structured source.
+            </p>
+          </li>
+        </ol>
+
+        <div class="invalidation">
+          <p class="eyebrow">Render invalidation</p>
+          <p>
+            <strong>A re-export invalidates observations.</strong>
+            Observations attached to an earlier render cannot simply
+            be treated as evidence for a new export. The observation
+            record must correspond to the render under examination.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="limitations" aria-labelledby="limitations-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">05 / Evidence boundaries</p>
+          <div>
+            <h2 id="limitations-title">What the experiment can and cannot establish.</h2>
+          </div>
+        </div>
+
+        <div class="limits-grid">
+          <article class="limit-column">
+            <h3>Within scope</h3>
+            <ul>
+              <li>Comparison against structured source claims.</li>
+              <li>Human-supplied or otherwise supplied observations.</li>
+              <li>Time-ranged narration, caption and frame observations.</li>
+              <li>Association of observations with a specific render.</li>
+              <li>Examination of changes in represented claim meaning.</li>
+            </ul>
+          </article>
+
+          <article class="limit-column">
+            <h3>Outside scope</h3>
+            <ul>
+              <li>Listening to or automatically transcribing narration.</li>
+              <li>Reading pixels or extracting visual evidence directly.</li>
+              <li>Independently verifying whether a source claim is true.</li>
+              <li>Predicting audience retention or video performance.</li>
+              <li>Reusing observations as valid evidence after a re-export.</li>
+            </ul>
+          </article>
+        </div>
+
+        <aside class="redaction-note" aria-labelledby="redaction-title">
+          <h3 id="redaction-title">Redacted evidence is not independently reauditable.</h3>
+          <p>
+            Private original footage is redacted. Its annotations alone
+            cannot support an independent re-audit of that footage.
+            The public preview does not remove this limitation.
+            Neither the documented example nor the interactive illustration
+            should be interpreted as a successful public verification.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="resources" aria-labelledby="resources-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">06 / Project resources</p>
+          <div>
+            <h2 id="resources-title">Read the implementation. Run the experiment locally.</h2>
+            <p>
+              Consult the public repository and its README for the
+              actual implementation, setup instructions, input formats
+              and usage. This page does not reproduce or simulate
+              the complete Python workflow.
+            </p>
+          </div>
+        </div>
+
+        <div class="resource-list">
+          <a class="resource-link"
+             href="https://github.com/hengyuhang61-creator/video-claim-check">
+            <strong>Source repository</strong>
+            <span>Implementation and public project artifacts.</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="resource-link"
+             href="https://github.com/hengyuhang61-creator/video-claim-check/releases/tag/v0.1.0">
+            <strong>Release v0.1.0</strong>
+            <span>Version-specific release materials.</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="resource-link"
+             href="https://github.com/hengyuhang61-creator/video-claim-check/blob/main/README.md">
+            <strong>README &amp; usage</strong>
+            <span>Setup, local workflow and documented limitations.</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="resource-link"
+             href="https://github.com/hengyuhang61-creator/video-claim-check/issues">
+            <strong>Issue tracker</strong>
+            <span>Report reproducible problems or discuss limitations.</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="privacy">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="eyebrow">Project / v0.1.0</p>
+          <p class="footer-name">Video Claim Check</p>
+          <p>
+            Maintainer:
+            <a href="https://github.com/hengyuhang61-creator">
+              @hengyuhang61-creator
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <p class="eyebrow">Privacy &amp; network behavior</p>
+          <p class="privacy-copy">
+            This page contains no analytics, tracking scripts, cookies,
+            persistent browser storage or form submission.
+            Interactive selections remain in the current page's memory.
+            Playing the embedded preview requests media from GitHub's
+            raw-content host. GitHub hosting and linked resources
+            are subject to GitHub's own privacy practices.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Open-source local experiment kit</span>
+        <span>No external libraries · No automated verification</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    (() => {
+      /*
+       * Educational illustration only.
+       *
+       * This is not the Video Claim Check Python engine.
+       * It performs no media processing, render hashing, source validation,
+       * network requests, or persistence.
+       *
+       * The public preview is intentionally independent of this instrument.
+       * Its documented INSUFFICIENT outcome must not be modified here.
+       */
+
+      const examples = Object.freeze({
+        documented: Object.freeze({
+          source: "up to $6B",
+          changed: "$6B received",
+          difference:
+            "An upper-bound amount has become an assertion of money received."
+        }),
+        hypothetical: Object.freeze({
+          source: "delivery expected in June",
+          changed: "delivery completed in June",
+          difference:
+            "An expectation has become an assertion of completed delivery."
+        })
+      });
+
+      const channels = ["narration", "captions", "frames"];
+
+      const exampleSelect = document.getElementById("example");
+      const reexported = document.getElementById("reexported");
+      const resetButton = document.getElementById("reset");
+
+      const sourceDisplay = document.getElementById("source-display");
+      const changedDisplay = document.getElementById("changed-display");
+      const resultLabel = document.getElementById("result-label");
+      const resultDetail = document.getElementById("result-detail");
+
+      const controls = channels.map((name) => ({
+        name,
+        select: document.getElementById(name),
+        observation: document.getElementById(name + "-text"),
+        relation: document.getElementById(name + "-relation")
+      }));
+
+      function quote(value) {
+        return "“" + value + "”";
+      }
+
+      function currentExample() {
+        return examples[exampleSelect.value] || examples.documented;
+      }
+
+      function setExampleLabels() {
+        const example = currentExample();
+
+        sourceDisplay.textContent = quote(example.source);
+        changedDisplay.textContent = quote(example.changed);
+
+        controls.forEach(({ select }) => {
+          select.options[1].textContent = quote(example.source);
+          select.options[2].textContent = quote(example.changed);
+        });
+      }
+
+      function showResult(label, detail) {
+        resultLabel.textContent = label;
+        resultDetail.textContent = detail;
+      }
+
+      function update() {
+        const example = currentExample();
+        const values = controls.map(({ select }) => select.value);
+
+        const missingCount =
+          values.filter((value) => value === "missing").length;
+
+        const changedCount =
+          values.filter((value) => value === "changed").length;
+
+        controls.forEach(({ select, observation, relation }) => {
+          switch (select.value) {
+            case "source":
+              observation.textContent = quote(example.source);
+              relation.textContent = reexported.checked
+                ? "Invalidated"
+                : "Source wording";
+              break;
+
+            case "changed":
+              observation.textContent = quote(example.changed);
+              relation.textContent = reexported.checked
+                ? "Invalidated"
+                : "Changed meaning";
+              break;
+
+            default:
+              observation.textContent = "Missing";
+              relation.textContent = "Unknown";
+          }
+        });
+
+        if (reexported.checked) {
+          showResult(
+            "OBSERVATIONS INVALIDATED",
+            "The simulated render has changed. Earlier observations " +
+            "cannot establish a comparison for the new render. " +
+            "Fresh render-specific observations are required."
+          );
+          return;
+        }
+
+        if (missingCount === channels.length) {
+          showResult(
+            "INCOMPLETE OBSERVATIONS",
+            "All three observations are missing. No claim comparison " +
+            "can be established from these selections."
+          );
+          return;
+        }
+
+        if (changedCount > 0 && missingCount > 0) {
+          showResult(
+            "CHANGE INDICATED · INCOMPLETE",
+            example.difference + " At least one supplied observation " +
+            "indicates this change, but other channels remain missing. " +
+            "This is not a complete comparison or a verified result."
+          );
+          return;
+        }
+
+        if (changedCount > 0) {
+          showResult(
+            "SEMANTIC DIFFERENCE INDICATED",
+            example.difference + " The selected observations include " +
+            "a changed representation. This interpretation follows " +
+            "only from the predefined choices, not inspected media."
+          );
+          return;
+        }
+
+        if (missingCount > 0) {
+          showResult(
+            "PARTIAL AGREEMENT · INCOMPLETE",
+            "The available selections reproduce the source wording, " +
+            "but at least one channel remains unobserved. " +
+            "No complete comparison has been established."
+          );
+          return;
+        }
+
+        showResult(
+          "ILLUSTRATIVE WORDING AGREEMENT",
+          "All three selected observations reproduce the source wording. " +
+          "This demonstrates agreement between predefined selections only. " +
+          "No actual video, render binding, source truth or engine result " +
+          "has been verified."
+        );
+      }
+
+      function clearObservations() {
+        controls.forEach(({ select }) => {
+          select.value = "missing";
+        });
+
+        reexported.checked = false;
+      }
+
+      exampleSelect.addEventListener("change", () => {
+        /*
+         * Changing the example clears previous observations rather than
+         * silently reinterpreting them as observations of a new claim.
+         */
+        clearObservations();
+        setExampleLabels();
+        update();
+      });
+
+      controls.forEach(({ select }) => {
+        select.addEventListener("change", update);
+      });
+
+      reexported.addEventListener("change", update);
+
+      resetButton.addEventListener("click", () => {
+        exampleSelect.value = "documented";
+        clearObservations();
+        setExampleLabels();
+        update();
+      });
+
+      setExampleLabels();
+      update();
+    })();
+  </script>
+</body>
+</html>
